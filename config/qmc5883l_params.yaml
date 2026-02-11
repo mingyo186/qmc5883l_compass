@@ -1,0 +1,30 @@
+qmc5883l_compass_node:
+  ros__parameters:
+    # ── Fake Mode ──────────────────────────────────────
+    fake_mode: true             # true: random data, false: real I2C
+
+    # ── I2C Settings ────────────────────────────────────
+    i2c_bus: 1                  # /dev/i2c-1
+    device_address: 0x0D        # QMC5883L default address
+
+    # ── Publish Rate ────────────────────────────────────
+    publish_rate: 10.0          # Hz
+
+    # ── TF Frame ────────────────────────────────────────
+    frame_id: "mag_link"
+
+    # ── Output Data Rate ────────────────────────────────
+    #   10Hz, 50Hz, 100Hz, 200Hz
+    output_data_rate: "100Hz"
+
+    # ── Full Scale Range ────────────────────────────────
+    #   2G (±2 Gauss, 12000 LSB/G)
+    #   8G (±8 Gauss, 3000 LSB/G)
+    full_scale_range: "2G"
+
+    # ── Over-Sampling Ratio ─────────────────────────────
+    #   512, 256, 128, 64
+    over_sampling_ratio: "512"
+
+    # ── Covariance (diagonal) ──────────────────────────
+    magnetic_field_covariance: 0.0  # T² (0 = unknown)
